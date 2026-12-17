@@ -2,15 +2,15 @@ package entity;
 
 import java.io.Serializable;
 
-public class Car implements Serializable{
+public class Voiture implements Serializable{
 	private String carburant ;
 	private String matricule ;
 	private int puissance ;
-	public Car() {
+	public Voiture() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	public Car(String carburant, String matricule, int puissance) {
+	public Voiture(String carburant, String matricule, int puissance) {
 		super();
 		this.carburant = carburant;
 		this.matricule = matricule;

@@ -10,7 +10,7 @@ public class Serveur {
 	public static void main(String[] args) {
 		//lancement de sev
 		try {
-			ServerSocket  serv = new ServerSocket(789);
+			ServerSocket  serv = new ServerSocket(700);
 			System.out.println("Server UP. awaiting connection .......");
 			while (serveur) {
 				//connection reception
