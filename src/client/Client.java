@@ -1,152 +1,96 @@
 package client;
 
-
-
 import java.io.IOException;
-
 import java.io.InputStream;
-
 import java.io.ObjectInputStream;
-
 import java.io.ObjectOutputStream;
-
 import java.io.OutputStream;
-
 import java.net.Socket;
-
 import java.net.UnknownHostException;
-
 import java.util.Scanner;
-
-
 
 import entity.Voiture;
 
-
-
 public class Client {
 
-	private static String host = "localhost";
+	private static final String HOST = "localhost";
+	private static final int PORT = 700;
 
-	private static int port = 700;
-
-
+	private static final String RESET = "\u001B[0m";
+	private static final String CYAN = "\u001B[36m";
+	private static final String GREEN = "\u001B[32m";
+	private static final String YELLOW = "\u001B[33m";
+	private static final String RED = "\u001B[31m";
+	private static final String BOLD = "\u001B[1m";
 
 	public static void main(String[] args) {
-
-		// Creation de client
-
 		try {
+			System.out.println(CYAN + BOLD + "\n  ========================================");
+			System.out.println("   CLIENT - Calcul de taxe vignette");
+			System.out.println("  ========================================" + RESET);
 
-			Socket s = new Socket(host, port);
-
-			
-
-			
-
-			// Creation des objets de communications
+			System.out.println(YELLOW + "  Connexion au serveur " + HOST + ":" + PORT + " ..." + RESET);
+			Socket s = new Socket(HOST, PORT);
+			System.out.println(GREEN + "  [OK] Connecte au serveur !" + RESET + "\n");
 
 			OutputStream os = s.getOutputStream();
-
 			InputStream is = s.getInputStream();
-
-						
-
-			// Creation des objets de traitements
-
 			ObjectOutputStream oos = new ObjectOutputStream(os);
-
-			ObjectInputStream ois  = new ObjectInputStream(is);
-
-						
+			ObjectInputStream ois = new ObjectInputStream(is);
 
 			Scanner scan = new Scanner(System.in);
 
-			while(true) {
+			while (true) {
+				System.out.println(BOLD + "  --- Nouvelle voiture ---" + RESET);
 
-				System.out.println("Saisissez votre matricule :");
-
+				System.out.print(CYAN + "  Matricule          : " + RESET);
 				String matricule = scan.next();
+				System.out.println("  " + BOLD + matricule + RESET);
 
-				
-
-				System.out.println("Saisissez votre carburant "+"(hybride/gazoil/essence) :");
-
+				System.out.print(CYAN + "  Carburant (hybride/gazoil/essence) : " + RESET);
 				String carburant = scan.next();
+				while (!carburant.equalsIgnoreCase("hybride") && !carburant.equalsIgnoreCase("gazoil")
+						&& !carburant.equalsIgnoreCase("essence")) {
+					System.out.print(RED + "  [ERREUR] Carburant invalide. Reessayez : " + RESET);
+					carburant = scan.next();
+				}
+				System.out.println("  " + BOLD + carburant + RESET);
 
-				
-
-				System.out.println("Saisissez votre puissancec :");
-
+				System.out.print(CYAN + "  Puissance (ch)     : " + RESET);
 				int puissance = scan.nextInt();
+				System.out.println("  " + BOLD + puissance + RESET);
 
-				
-
-				// Creation et envoi de l'objet voiture
-
-				Voiture v = new Voiture(matricule,carburant,puissance);
-
+				Voiture v = new Voiture(carburant, matricule, puissance);
 				oos.writeObject(v);
-
-				
-
-				//Recuperation de la reponse  du serveur
+				oos.flush();
 
 				String rep = (String) ois.readObject();
+				System.out.println(GREEN + "  >> " + rep + RESET + "\n");
 
-				System.out.println(rep);
-
-				
-
-				System.out.println("Voulez-vous continuer? (Oui/Non)");
-
-				if(scan.next().equalsIgnoreCase("Nom"))
-
+				System.out.print(YELLOW + "  Voulez-vous continuer ? (Oui/Non) : " + RESET);
+				String suite = scan.next();
+				System.out.println("  " + BOLD + suite + RESET);
+				if (suite.equalsIgnoreCase("Non") || suite.equalsIgnoreCase("N")) {
 					break;
-
+				}
+				System.out.println();
 			}
 
-			
-
-			System.out.println("Client deconnecte...");
-
+			System.out.println(CYAN + "\n  Client deconnecte. Au revoir !" + RESET);
 			oos.close();
-
 			ois.close();
-
 			scan.close();
-
 			s.close();
 
 		} catch (UnknownHostException e) {
-
-			// TODO Auto-generated catch block
-
+			System.out.println(RED + "\n  [ERREUR] Serveur introuvable : " + HOST + ":" + PORT + RESET);
 			e.printStackTrace();
-
 		} catch (IOException e) {
-
-			// TODO Auto-generated catch block
-
+			System.out.println(RED + "\n  [ERREUR] Problème de connexion réseau." + RESET);
 			e.printStackTrace();
-
 		} catch (ClassNotFoundException e) {
-
-			// TODO Auto-generated catch block
-
+			System.out.println(RED + "\n  [ERREUR] Réponse invalide du serveur." + RESET);
 			e.printStackTrace();
-
 		}
-
-		
-
-
-
 	}
-
-
-
 }
-
-
-
