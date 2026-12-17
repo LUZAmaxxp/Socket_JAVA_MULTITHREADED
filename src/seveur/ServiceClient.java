@@ -21,13 +21,16 @@ public class ServiceClient extends Thread {
 	public void run() {
 		// TODO Auto-generated method
 		try {
-			OutputStream os = new s.getOutputStream();
-			InputStream is = new s.getInputStream();
+			OutputStream os =  s.getOutputStream();
+			InputStream is = s.getInputStream();
 			
 			ObjectOutputStream oos  = new ObjectOutputStream(os);
 			ObjectInputStream ois  = new ObjectInputStream(is);
 			String ip  = s.getRemoteSocketAddress().toString();
-			System.out.println("client ip adresse");
+			System.out.println("client ip adresse" + ip );
+			while(true ) {
+				
+			}
 
 		} catch (Exception e) {
 			// TODO: handle exception
