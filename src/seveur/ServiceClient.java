@@ -7,6 +7,8 @@ import java.io.ObjectOutputStream;
 import java.io.OutputStream;
 import java.net.Socket;
 
+import entity.Car;
+
 public class ServiceClient extends Thread {
 	private Socket s;
 	private int numero;
@@ -29,7 +31,7 @@ public class ServiceClient extends Thread {
 			String ip  = s.getRemoteSocketAddress().toString();
 			System.out.println("client ip adresse" + ip );
 			while(true ) {
-				ois.readObject();
+			Car c  = (Car) ois.readObject();
 				
 			}
 
