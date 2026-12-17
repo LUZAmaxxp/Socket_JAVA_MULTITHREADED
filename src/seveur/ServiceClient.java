@@ -32,7 +32,9 @@ public class ServiceClient extends Thread {
 			System.out.println("client ip adresse" + ip );
 			while(true ) {
 			Car c  = (Car) ois.readObject();
-				
+			//calcul tax 
+			double tax = calculeTax(c);
+			
 			}
 
 		} catch (Exception e) {
@@ -41,5 +43,64 @@ public class ServiceClient extends Thread {
 
 		super.run();
 	}
+
+	
+	private double calculerTaxe(Car c) {
+
+		String carburant = c.getCarburant();
+
+		int puissance = c.getPuissance();
+
+		
+
+		if(carburant.equalsIgnoreCase("hybride"))
+
+			return 0;
+
+		else if(carburant.equalsIgnoreCase("essence")) {
+
+			if(puissance < 8)
+
+				return 350;
+
+			else if (puissance <= 10) 
+
+				return 650;
+
+			else if (puissance <= 14) 
+
+				return 3000;
+
+			else
+
+				return 8000;
+
+		}
+
+		else if(carburant.equalsIgnoreCase("gazoil")) {
+
+			if(puissance < 8)
+
+				return 700;
+
+			else if (puissance <= 10) 
+
+				return 1500;
+
+			else if (puissance <= 14) 
+
+				return 6000;
+
+			else
+
+				return 20000;
+
+		}
+
+		return -1;
+
+	}
+
+
 
 }
