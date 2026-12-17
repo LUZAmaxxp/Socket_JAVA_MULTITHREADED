@@ -29,6 +29,7 @@ public class ServiceClient extends Thread {
 			String ip  = s.getRemoteSocketAddress().toString();
 			System.out.println("client ip adresse" + ip );
 			while(true ) {
+				ois.readObject();
 				
 			}
 
